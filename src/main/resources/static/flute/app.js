@@ -277,7 +277,7 @@
       <label><input type="checkbox" id="click"${S.click ? ' checked' : ''}> Click</label></div>
       <div id="sheet"></div>
       <p class="say" id="say" aria-live="polite"></p>
-      <div class="pads" role="group" aria-label="Notes in this tune">${TUNES[s.tune].used.map((id, i) => `<button type="button" data-pad="${id}">${cap(label(id))}<small>Key ${i + 1}</small></button>`).join('')}</div>
+      <div class="pads" role="group" aria-label="Notes in this tune">${TUNES[s.tune].used.map((id, i) => `<button type="button" data-pad="${id}">${NOTE[id].name}${label(id) === NOTE[id].name ? '' : `<small class="octave">${cap(label(id).split(' ')[0])}</small>`}<small>Key ${i + 1}</small></button>`).join('')}</div>
       <p class="note">Practising on a real flute? Turn off the flute sound and play along with the click. To test your fingering here, set the keys on the flute above and hold the blow button for each note.</p>`;
 
     $('.step').innerHTML = `<div class="bar"><span>Step ${S.step + 1} of ${lesson().steps.length}</span><div class="dots"></div></div>
